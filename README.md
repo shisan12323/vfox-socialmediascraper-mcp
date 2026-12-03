@@ -31,3 +31,10 @@ Remove the version with `vfox uninstall socialmediascraper-mcp@0.1.1`, and the p
 The public workflow pins official vfox1.1.0 by SHA256 and Node22.23.5. It is designed to run actual Linux installation with npm10.9.9 and12.2.2, native hook tests, source13/dependencies8/license checks, same18 stdio assertions and native uninstall/remove. Results will be recorded only after the real jobs complete. Source code, preparation, runtime verification, registry request, merge/index publication and database ACK are separate states.
 
 [Homepage](https://socialmediascraper.org/) · [Current API documentation](https://socialmediascraper.org/docs/)
+
+
+## First observed validation (historical)
+
+Run47057686972/source38227b674741474b2061dfc52ff75ebf85562e07 on vfox1.1.0/Node22.23.5 passed both native hook-test files and real public plugin addition in npm10.9.9 and12.2.2 jobs, then the unchanged original GitHub metadata-archive endpoint returned HTTP429 before PostInstall. No installation/installed MCP/uninstall/registry request was verified by that run. No immediate retry, proxy change or alternative host was used. Six local Node-VM negative guards separately checked duplicate source, tampered lock/test, preservation of pre-existing lock files and npm failure stopping launchers; they are not native installation evidence.
+
+A documented native `vfox remove --yes` flag is used for non-interactive cleanup; matrix jobs are serialized. A later normal retry is allowed only after a backoff and original-endpoint availability check. This remains pending until actual install jobs pass.

@@ -9,6 +9,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         npm: ['10.9.9', '12.2.2']
     env:
@@ -70,5 +71,5 @@ jobs:
           set -euo pipefail
           vfox uninstall socialmediascraper-mcp@0.1.1
           test ! -e "$VFOX_TESTED_ROOT"
-          vfox remove socialmediascraper-mcp
+          vfox remove --yes socialmediascraper-mcp
           echo VFOX_ACTUAL_UNINSTALL_PLUGIN_REMOVE_OK
