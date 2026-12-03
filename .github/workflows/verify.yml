@@ -47,6 +47,7 @@ jobs:
           set -euo pipefail
           vfox add --source "https://github.com/shisan12323/vfox-socialmediascraper-mcp/archive/${GITHUB_SHA}.zip"
           vfox install socialmediascraper-mcp@0.1.1
+          eval "$(vfox activate bash)"
           vfox use --project socialmediascraper-mcp@0.1.1
           vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check
           vfox exec socialmediascraper-mcp@0.1.1 -- sh -c 'command -v socialmediascraper-mcp > "$RUNNER_TEMP/installed-command.txt"'
