@@ -32,7 +32,7 @@ for (const name of ['npm-shrinkwrap.json','package-lock.json']) fs.writeFileSync
 const state = path.join(root,'.planner-install');fs.mkdirSync(state);
 for (const name of ['userconfig','globalconfig']) fs.writeFileSync(path.join(state,name),'',{flag:'wx'});
 const env = {...process.env,NPM_CONFIG_USERCONFIG:path.join(state,'userconfig'),NPM_CONFIG_GLOBALCONFIG:path.join(state,'globalconfig'),NPM_CONFIG_CACHE:path.join(state,'cache'),NODE_AUTH_TOKEN:'',NPM_TOKEN:''};
-const npm = spawnSync('npm',['ci','--omit=dev','--ignore-scripts','--no-audit','--no-fund','--registry','https://registry.npmjs.org'],{cwd:app,env,stdio:'inherit',timeout:120000});
+const npm = spawnSync('npm',['ci','--omit=dev','--ignore-scripts','--no-audit','--no-fund','--registry','https://registry.npmjs.org'],{cwd:app,env,stdio:'inherit',timeout:120000,killSignal:'SIGKILL'});
 if (npm.error) throw npm.error;
 assert.equal(npm.status,0,'Integrity-locked production dependency install failed');
 for (const name of ['npm-shrinkwrap.json','package-lock.json']) assert.ok(fs.readFileSync(path.join(app,name)).equals(lock),'Lock bytes changed');

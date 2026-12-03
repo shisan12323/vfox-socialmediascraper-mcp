@@ -52,3 +52,8 @@ vfox remove --yes socialmediascraper-mcp
 ```
 
 [Homepage](https://socialmediascraper.org/) · [Current API documentation](https://socialmediascraper.org/docs/)
+
+
+## npm child timeout maintenance
+
+Plugin 0.1.1 keeps the client archive 0.1.1 and protocol serverInfo 0.1.0 unchanged. The npm dependency-install child has a 120-second timeout with SIGKILL, so a child that ignores SIGTERM cannot indefinitely hold this phase open. This is not a timeout guarantee for downloads or the entire installation. A failed dependency install does not publish either launcher. The new timeout fixture and revised plugin have not yet completed cloud runtime verification.
