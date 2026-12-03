@@ -1,50 +1,54 @@
 # SocialMediaScraper MCP — vfox plugin
 
-Original MIT installation glue for the existing [SocialMediaScraper](https://socialmediascraper.org/) Node stdio MCP client. It does not turn the product into a new SDK or provide a hosted MCP endpoint. AI-assisted preparation and review are disclosed. Actual source installation validation passed on the two npm versions below; the published release artifact and official registry remain separate stages. This repository is not an official registry entry.
+Original MIT vfox installation glue for the existing [SocialMediaScraper](https://socialmediascraper.org/) Node stdio MCP client. Linux amd64 source and published-ZIP installations have been verified. [Official registry PR58](https://github.com/version-fox/vfox-plugins/pull/58) is **pending review**, so do not assume the short-name registry entry is available. AI-assisted preparation, review and automated testing are disclosed; no human/security certification is claimed.
 
-## What this installs
+## Prerequisites and installation
 
-A fixed development archive **0.1.1**, preserving protocol `serverInfo.version` **0.1.0**, the dated **197-operation** catalog and all 13 original files. Four actual MCP tools: `search_operations`, `inspect_operation`, `preview_request`, `execute_request`. Local discovery/schema inspection/synthetic previews need no provider key and do not send data requests.
+**Linux, vfox>=1.1.0, existing Node>=20 and npm.** The plugin does not install Node. Windows and macOS are deliberately rejected by this version. Initialize only the current shell, then install the actual published plugin:
 
-Prerequisites: **Linux, vfox >=1.1.0, existing Node >=20 and npm**. Windows/macOS are deliberately rejected by this plugin version. No Node installation is performed by these hooks. The original lock is SHA-verified, retained and copied byte-identically as package-lock.json for npm12; production dependencies are installed with lifecycle scripts disabled, then lock equality is checked. Installation downloads public source/dependencies, so it is not an offline installation or network sandbox.
+```sh
+eval "$(vfox activate bash)"
+vfox add --source https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.0/vfox-socialmediascraper-mcp_0.1.0.zip
+vfox install socialmediascraper-mcp@0.1.1
+vfox use --project socialmediascraper-mcp@0.1.1
+vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check
+```
 
-## Install and run
+The project-selection command writes that project's vfox version configuration. No global shell-profile edit is required for these steps. Plugin0.1.0, payload development archive0.1.1 and unchanged protocol `serverInfo.version`0.1.0 are distinct versions.
 
-The fixed public plugin archive is being prepared at `https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.0/vfox-socialmediascraper-mcp_0.1.0.zip`; its own native installation verification is still pending. Until registry acceptance, do **not** assume `vfox add socialmediascraper-mcp` is available.
+The installed `socialmediascraper-mcp` is an MCP stdin/stdout server, not an interactive help-screen command or hosted endpoint. Configure a compatible MCP client to launch `vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp`. GUI-host configuration has not been tested.
 
-Initialize only the current shell using the documented `eval "$(vfox activate bash)"` (no profile edit is required for testing). The native flow is `vfox add --source <published-plugin-zip-url>`, `vfox install socialmediascraper-mcp@0.1.1`, then `vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp`. The command is an MCP stdin/stdout server; configure a compatible client rather than expecting an interactive help screen. Optional project selection is `vfox use --project socialmediascraper-mcp@0.1.1`; it writes that project's vfox version configuration.
+## Developer workflow
 
-`vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check` runs the original 18 protocol assertions with synthetic input and paid execution forced off. Its historical success marker contains `HOMEBREW`; this plugin does not use Homebrew. These same cases across npm versions are not additional distinct tests.
+Four actual MCP tools are preserved: `search_operations`, `inspect_operation`, `preview_request`, `execute_request`. The payload contains a **dated197-operation catalog**, not a current-provider synchronization guarantee.
 
-For useful developer inputs, search a topic, inspect one returned operation and preview with its required parameters. See [the 20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md). No real-user payload or fabricated paid response is bundled.
+For synthetic, keyless input, call `search_operations` with `{"query":"instagram profile","limit":3}`, inspect one returned operation and give its required parameters to `preview_request`. These results are catalog/request-plan metadata, not fabricated live provider responses. [20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md) provide fuller installation/schema/input examples.
 
-## Costs, errors and limits
+The auxiliary `socialmediascraper-mcp-check` runs the original18 stdio assertions with synthetic inputs and paid execution forced off. Its unchanged historical marker includes `HOMEBREW`; no Homebrew is used by this plugin.
 
-The MIT adapter is free software. [Real social-data execution](https://socialmediascraper.org/docs/) is a **separate paid service**, disabled by default, requiring the operator's own provider account/key, prepaid access, explicit opt-in, applicable price confirmation and positive process budget. A process budget is not an account-level billing cap. No account/key/credits are included. Verify current provider schemas/prices before any opt-in; this catalog is a dated snapshot.
+## Costs, integrity and limits
 
-Unsupported OS or archive versions, missing Node/npm, resource hash mismatch, npm failure and changed locks cause explicit failure. No lifecycle scripts or global npm/system shell-profile edits are made by this plugin. Native vfox performs the installation and selection in its own directories; hook tests alone do not prove installation. No GUI client/hosted OAuth/provider/model/paid calls are claimed tested.
+The MIT adapter is free software. [Real social-data execution](https://socialmediascraper.org/docs/) is a **separate paid service**, disabled by default. It requires the operator's own provider account/key, prepaid access, explicit opt-in, applicable price confirmation and positive process budget. A process budget is not an account-level billing cap. No account/key/credits are included. Verify current provider schemas/prices before opting in.
 
-Remove the version with `vfox uninstall socialmediascraper-mcp@0.1.1`, and the plugin with `vfox remove socialmediascraper-mcp`.
+vfox verifies both fixed source-resource SHA256 values. Installation then checks the original immutable lock/test hashes, retains the verified shrinkwrap and copies the same bytes as package-lock.json for npm12. Production dependency installation disables lifecycle scripts, uses separate task-local npm configuration/cache and checks lock equality. The installer does not globally install the application with npm. It downloads public source/dependencies, so this is not an offline installer or kernel sandbox.
 
-## Reproducible validation
+Unsupported OS/version, missing Node/npm, source hash mismatch, changed locks and npm failure cause explicit failure. Original source and dependency license files are retained. No provider/model/paid data calls or real-user payloads were used in testing.
 
-The public workflow pins official vfox1.1.0 by SHA256 and Node22.23.5. It is designed to run actual Linux installation with npm10.9.9 and12.2.2, native hook tests, source13/dependencies8/license checks, same18 stdio assertions and native uninstall/remove. Results will be recorded only after the real jobs complete. Source code, preparation, runtime verification, registry request, merge/index publication and database ACK are separate states.
+## Actual verification
+
+- [Source installation47060652107](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47060652107), exact runtime source44c9ffd9700c2d1b0361486bfea7e90fcc54a29b: Ubuntu24.04amd64/vfox1.1.0/Node22.23.5, npm10.9.9 and12.2.2. Both passed native hook tests, public plugin add/install/project selection/exec,13 original source hashes, eight dependency versions/license texts, both lock filenames/equality,18 real stdio assertions, uninstall and plugin removal.
+- [Published ZIP installation47061292721](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47061292721), documentation/workflow sourcea446866adc06af543b1a1c06b706a25ac0e3b548: the exact public release URL above passed the same native installation/installed-artifact/MCP/uninstall checks under npm12.2.2. Runtime hooks/glue are byte-identical to the source-tested version.
+- The three public [release assets](https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/tag/v0.1.0) were anonymously downloaded and matched local bytes and GitHub SHA256 digests. Assets are immutable; release notes and this online README provide post-release validation evidence.
+
+These are the same18 cases repeated, not36 or more distinct cases. Six local Node-VM failure guards are separate from real installation evidence. Only Ubuntu Linux amd64 was tested, not other architectures/distributions, Windows/macOS, GUI/hosted OAuth or current paid-provider contracts.
+
+Historical source runs47057686972 (metadata HTTP429 before install) and47060239897 (installation succeeded but CI omitted normal shell initialization before project selection) remain public. They are not relabeled green. Source publication, runtime verification, upstream request, merge/index publication and database storage are separate states.
+
+## Removal
+
+```sh
+vfox uninstall socialmediascraper-mcp@0.1.1
+vfox remove --yes socialmediascraper-mcp
+```
 
 [Homepage](https://socialmediascraper.org/) · [Current API documentation](https://socialmediascraper.org/docs/)
-
-
-## First observed validation (historical)
-
-Run47057686972/source38227b674741474b2061dfc52ff75ebf85562e07 on vfox1.1.0/Node22.23.5 passed both native hook-test files and real public plugin addition in npm10.9.9 and12.2.2 jobs, then the unchanged original GitHub metadata-archive endpoint returned HTTP429 before PostInstall. No installation/installed MCP/uninstall/registry request was verified by that run. No immediate retry, proxy change or alternative host was used. Six local Node-VM negative guards separately checked duplicate source, tampered lock/test, preservation of pre-existing lock files and npm failure stopping launchers; they are not native installation evidence.
-
-A documented native `vfox remove --yes` flag is used for non-interactive cleanup; matrix jobs are serialized. A later normal retry is allowed only after a backoff and original-endpoint availability check. This remains pending until actual install jobs pass.
-
-
-Second correct-target run47060239897/source65b5c5c passed real native vfox installation with npm10.9.9 and12.2.2, both original resource hashes and unchanged lock-equality checks, but the CI then failed at project selection because it had omitted normal `vfox activate bash` initialization. Installed protocol/source/license/uninstall checks had not run; this is retained as a partial result, not a green acceptance. The workflow now initializes only its own process shell before project use.
-
-
-## Actual source installation passed
-
-[Run47060652107](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47060652107), exact runtime source44c9ffd9700c2d1b0361486bfea7e90fcc54a29b: Ubuntu24.04amd64/vfox1.1.0/Node22.23.5 with npm10.9.9 and12.2.2 both passed native hook tests, actual public plugin add/install, project selection, `vfox exec`, all13 original source hashes, eight installed dependency versions/license texts, both lock hashes/equality, the original18 stdio assertions and actual uninstall/plugin removal. Same18 cases across jobs, not36 unique cases. No provider/model/paid calls.
-
-Plugin version0.1.0 is distinct from payload archive0.1.1 and protocol serverInfo0.1.0. A release ZIP/manifest does not mean the registry has accepted this plugin. A separate release-URL installation run must verify that packaged download, not just source ZIP installation. Historical429 and missing-shell-init failures remain available, as does a separately documented and exactly restored mis-targeted change in our own FreeBSD verification repository; none changed an official recipe or client source.
