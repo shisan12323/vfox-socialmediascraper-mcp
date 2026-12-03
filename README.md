@@ -1,6 +1,6 @@
 # SocialMediaScraper MCP — vfox plugin
 
-Original MIT vfox installation glue for the existing [SocialMediaScraper](https://socialmediascraper.org/) Node stdio MCP client. Linux amd64 source and published-ZIP installations have been verified. [Official registry PR58](https://github.com/version-fox/vfox-plugins/pull/58) is **pending review**, so do not assume the short-name registry entry is available. AI-assisted preparation, review and automated testing are disclosed; no human/security certification is claimed.
+Original MIT vfox installation glue for the existing [SocialMediaScraper](https://socialmediascraper.org/) Node stdio MCP client. Plugin 0.1.1 Linux amd64 source installations have been verified; its new published ZIP is awaiting independent native verification. Historical plugin 0.1.0 results remain below. [Official registry PR58](https://github.com/version-fox/vfox-plugins/pull/58) is **pending review**, so do not assume the short-name registry entry is available. AI-assisted preparation, review and automated testing are disclosed; no human/security certification is claimed.
 
 ## Prerequisites and installation
 
@@ -8,13 +8,13 @@ Original MIT vfox installation glue for the existing [SocialMediaScraper](https:
 
 ```sh
 eval "$(vfox activate bash)"
-vfox add --source https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.0/vfox-socialmediascraper-mcp_0.1.0.zip
+vfox add --source https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.1/vfox-socialmediascraper-mcp_0.1.1.zip
 vfox install socialmediascraper-mcp@0.1.1
 vfox use --project socialmediascraper-mcp@0.1.1
 vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check
 ```
 
-The project-selection command writes that project's vfox version configuration. No global shell-profile edit is required for these steps. Plugin0.1.0, payload development archive0.1.1 and unchanged protocol `serverInfo.version`0.1.0 are distinct versions.
+The project-selection command writes that project's vfox version configuration. No global shell-profile edit is required for these steps. Plugin0.1.1, payload development archive0.1.1 and unchanged protocol `serverInfo.version`0.1.0 are distinct versions.
 
 The installed `socialmediascraper-mcp` is an MCP stdin/stdout server, not an interactive help-screen command or hosted endpoint. Configure a compatible MCP client to launch `vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp`. GUI-host configuration has not been tested.
 
@@ -37,7 +37,7 @@ Unsupported OS/version, missing Node/npm, source hash mismatch, changed locks an
 ## Actual verification
 
 - [Source installation47060652107](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47060652107), exact runtime source44c9ffd9700c2d1b0361486bfea7e90fcc54a29b: Ubuntu24.04amd64/vfox1.1.0/Node22.23.5, npm10.9.9 and12.2.2. Both passed native hook tests, public plugin add/install/project selection/exec,13 original source hashes, eight dependency versions/license texts, both lock filenames/equality,18 real stdio assertions, uninstall and plugin removal.
-- [Published ZIP installation47061292721](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47061292721), documentation/workflow sourcea446866adc06af543b1a1c06b706a25ac0e3b548: the exact public release URL above passed the same native installation/installed-artifact/MCP/uninstall checks under npm12.2.2. Runtime hooks/glue are byte-identical to the source-tested version.
+- [Published ZIP installation47061292721](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47061292721), documentation/workflow sourcea446866adc06af543b1a1c06b706a25ac0e3b548: the historical plugin0.1.0 public release URL passed the same native installation/installed-artifact/MCP/uninstall checks under npm12.2.2. Runtime hooks/glue are byte-identical to the source-tested version.
 - The three public [release assets](https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/tag/v0.1.0) were anonymously downloaded and matched local bytes and GitHub SHA256 digests. Assets are immutable; release notes and this online README provide post-release validation evidence.
 
 These are the same18 cases repeated, not36 or more distinct cases. Six local Node-VM failure guards are separate from real installation evidence. Only Ubuntu Linux amd64 was tested, not other architectures/distributions, Windows/macOS, GUI/hosted OAuth or current paid-provider contracts.
@@ -56,4 +56,4 @@ vfox remove --yes socialmediascraper-mcp
 
 ## npm child timeout maintenance
 
-Plugin 0.1.1 keeps the client archive 0.1.1 and protocol serverInfo 0.1.0 unchanged. The npm dependency-install child has a 120-second timeout with SIGKILL, so a child that ignores SIGTERM cannot indefinitely hold this phase open. This is not a timeout guarantee for downloads or the entire installation. A failed dependency install does not publish either launcher. The new timeout fixture and revised plugin have not yet completed cloud runtime verification.
+Plugin 0.1.1 keeps the client archive 0.1.1 and protocol serverInfo 0.1.0 unchanged. The npm dependency-install child has a 120-second timeout with SIGKILL, so a child that ignores SIGTERM cannot indefinitely hold this phase open. This is not a timeout guarantee for downloads or the entire installation. A failed dependency install does not publish either launcher. Source verification is gated on run47076095104 (exact source33b0cda9dba3664b61700842de58dc0472fd7fb8). Its two native installation jobs cover npm10.9.9/12.2.2 with the same18 stdio assertions repeated, source13/dependencies8/license/lock equality and native uninstall. The separate hard-timeout job executes the real installer against a synthetic npm process that handles SIGTERM without exiting; no registry or provider requests occur in that failure fixture. The new published ZIP requires separate verification before the original registry request is updated.
