@@ -1,6 +1,6 @@
 # SocialMediaScraper MCP — vfox plugin
 
-Original MIT installation glue for the existing [SocialMediaScraper](https://socialmediascraper.org/) Node stdio MCP client. It does not turn the product into a new SDK or provide a hosted MCP endpoint. AI-assisted preparation and review are disclosed. Actual installation validation is **pending**; this source repository is not an official registry entry.
+Original MIT installation glue for the existing [SocialMediaScraper](https://socialmediascraper.org/) Node stdio MCP client. It does not turn the product into a new SDK or provide a hosted MCP endpoint. AI-assisted preparation and review are disclosed. Actual source installation validation passed on the two npm versions below; the published release artifact and official registry remain separate stages. This repository is not an official registry entry.
 
 ## What this installs
 
@@ -10,7 +10,7 @@ Prerequisites: **Linux, vfox >=1.1.0, existing Node >=20 and npm**. Windows/macO
 
 ## Install and run
 
-A public release archive/manifest will be linked here only after actual disposable Ubuntu installation, original-source/license checks, MCP tests and uninstall pass. Until registry acceptance, do **not** assume `vfox add socialmediascraper-mcp` is available.
+The fixed public plugin archive is being prepared at `https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.0/vfox-socialmediascraper-mcp_0.1.0.zip`; its own native installation verification is still pending. Until registry acceptance, do **not** assume `vfox add socialmediascraper-mcp` is available.
 
 Initialize only the current shell using the documented `eval "$(vfox activate bash)"` (no profile edit is required for testing). The native flow is `vfox add --source <published-plugin-zip-url>`, `vfox install socialmediascraper-mcp@0.1.1`, then `vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp`. The command is an MCP stdin/stdout server; configure a compatible client rather than expecting an interactive help screen. Optional project selection is `vfox use --project socialmediascraper-mcp@0.1.1`; it writes that project's vfox version configuration.
 
@@ -41,3 +41,10 @@ A documented native `vfox remove --yes` flag is used for non-interactive cleanup
 
 
 Second correct-target run47060239897/source65b5c5c passed real native vfox installation with npm10.9.9 and12.2.2, both original resource hashes and unchanged lock-equality checks, but the CI then failed at project selection because it had omitted normal `vfox activate bash` initialization. Installed protocol/source/license/uninstall checks had not run; this is retained as a partial result, not a green acceptance. The workflow now initializes only its own process shell before project use.
+
+
+## Actual source installation passed
+
+[Run47060652107](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47060652107), exact runtime source44c9ffd9700c2d1b0361486bfea7e90fcc54a29b: Ubuntu24.04amd64/vfox1.1.0/Node22.23.5 with npm10.9.9 and12.2.2 both passed native hook tests, actual public plugin add/install, project selection, `vfox exec`, all13 original source hashes, eight installed dependency versions/license texts, both lock hashes/equality, the original18 stdio assertions and actual uninstall/plugin removal. Same18 cases across jobs, not36 unique cases. No provider/model/paid calls.
+
+Plugin version0.1.0 is distinct from payload archive0.1.1 and protocol serverInfo0.1.0. A release ZIP/manifest does not mean the registry has accepted this plugin. A separate release-URL installation run must verify that packaged download, not just source ZIP installation. Historical429 and missing-shell-init failures remain available, as does a separately documented and exactly restored mis-targeted change in our own FreeBSD verification repository; none changed an official recipe or client source.
