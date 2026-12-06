@@ -45,7 +45,7 @@ jobs:
       - name: Add the exact public plugin source and actually install
         run: |
           set -euo pipefail
-          vfox add --source "https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.1/vfox-socialmediascraper-mcp_0.1.1.zip"
+          vfox add --source "https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.2/vfox-socialmediascraper-mcp_0.1.2.zip"
           vfox install socialmediascraper-mcp@0.1.1
           eval "$(vfox activate bash)"
           vfox use --project socialmediascraper-mcp@0.1.1
@@ -67,6 +67,12 @@ jobs:
           PYTHON
           node verify-installed.cjs "$root/$app" "$RUNNER_TEMP/original-hashes.json"
           echo "VFOX_ACTUAL_INSTALL_SELECT_EXEC_MCP18_OK npm=${{ matrix.npm }}"
+      - name: Actual same-client version reinstall after plugin upgrade
+        run: |
+          set -euo pipefail
+          vfox install --reinstall socialmediascraper-mcp@0.1.1
+          vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check
+          echo VFOX_PUBLISHED_012_SAME_CLIENT_REINSTALL_MCP18_OK
       - name: Actual native uninstall and plugin remove
         run: |
           set -euo pipefail

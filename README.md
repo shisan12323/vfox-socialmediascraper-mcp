@@ -1,6 +1,6 @@
 # SocialMediaScraper MCP — vfox plugin
 
-Original MIT vfox installation glue for the existing [SocialMediaScraper](https://socialmediascraper.org/) Node stdio MCP client. Plugin 0.1.1 Linux amd64 source and published-ZIP installations have been verified. Historical plugin 0.1.0 results remain below. [Official registry PR58](https://github.com/version-fox/vfox-plugins/pull/58) is **pending review**, so do not assume the short-name registry entry is available. AI-assisted preparation, review and automated testing are disclosed; no human/security certification is claimed.
+Original MIT vfox installation glue for the existing [SocialMediaScraper](https://socialmediascraper.org/) Node stdio MCP client. Plugin **0.1.2** fixes launchers after the Node binary used during installation is removed; source validation is recorded below. Independent published-ZIP0.1.2 validation is pending. Historical plugin0.1.0/0.1.1 results remain below. [Official registry PR58](https://github.com/version-fox/vfox-plugins/pull/58) was merged on2026-12-04. The original official short name now adds and installs successfully, but its current source pointer still references plugin0.1.1 until the manifest-maintenance change is accepted and refreshed. Use the explicit0.1.2 release URL below for the fix. AI-assisted preparation, review and automated testing are disclosed; no human/security certification is claimed.
 
 ## Prerequisites and installation
 
@@ -8,13 +8,15 @@ Original MIT vfox installation glue for the existing [SocialMediaScraper](https:
 
 ```sh
 eval "$(vfox activate bash)"
-vfox add --source https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.1/vfox-socialmediascraper-mcp_0.1.1.zip
+vfox add --source https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.2/vfox-socialmediascraper-mcp_0.1.2.zip
 vfox install socialmediascraper-mcp@0.1.1
 vfox use --project socialmediascraper-mcp@0.1.1
 vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check
 ```
 
-The project-selection command writes that project's vfox version configuration. No global shell-profile edit is required for these steps. Plugin0.1.1, payload development archive0.1.1 and unchanged protocol `serverInfo.version`0.1.0 are distinct versions.
+For an existing installation, updating plugin code alone does not rewrite an already installed0.1.1 launcher. After the0.1.2 plugin has been installed/updated, use `vfox install --reinstall socialmediascraper-mcp@0.1.1` with an active Node>=20/npm to regenerate that installation. The official manifest-maintenance change is separate; do not assume `vfox update` already retrieves0.1.2.
+
+The project-selection command writes that project's vfox version configuration. No global shell-profile edit is required for these steps. Plugin0.1.2, payload development archive0.1.1 and unchanged protocol `serverInfo.version`0.1.0 are distinct versions.
 
 The installed `socialmediascraper-mcp` is an MCP stdin/stdout server, not an interactive help-screen command or hosted endpoint. Configure a compatible MCP client to launch `vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp`. GUI-host configuration has not been tested.
 
@@ -34,7 +36,19 @@ vfox verifies both fixed source-resource SHA256 values. Installation then checks
 
 Unsupported OS/version, missing Node/npm, source hash mismatch, changed locks and npm failure cause explicit failure. Original source and dependency license files are retained. No provider/model/paid data calls or real-user payloads were used in testing.
 
-## Actual verification
+## Plugin0.1.2: removed Node runtime
+
+Both installed launchers retain the original executable while it remains executable. If it has been removed, they resolve `node` from the current PATH and require Node>=20. A missing or failed fallback stops explicitly; the plugin does not install another Node, change your shell profiles or enable paid data execution. Quoted installation/runtime paths and Unicode arguments remain literal. The check command still forces paid execution off and process budget0.
+
+When using multiple SDKs, confirm `command -v node` in the actual launch context. A nested `vfox exec` can reselect PATH; an outer `node --version` alone does not prove the MCP process used that version. The tests below assert the original MCP runtime marker itself.
+
+- [Full source run47599365583](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47599365583), source7741ea900d260ab6521b5bfa48e9890af3a14f30, passed native hooks, six synthetic launcher scenarios, npm10.9.9/12.2.2 actual install/select/exec, original13 source/8dependency/license/lock checks, the original18 stdio assertions, and native uninstall/remove on Ubuntu24.04amd64/vfox1.1.0/Node22.23.5. It also repeated the120-second SIGKILL npm-child fixture; this is still not a whole-installer/process-tree timeout guarantee.
+- That run successfully used the official plugin short name, then reproduced old plugin0.1.1's exit127 after removing the real vfox-managed installation Node. The fixed source fell back to another PATH Node22.23.5. Its task name mentioned Node24, but its actual MCP marker did not; that task label is not used as Node24 evidence.
+- [Explicit managed-Node migration run47600456528](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47600456528), source5958fb7a1e57ed67929889136a1c917c04bac4b3, corrected only the workflow launch context. The recorded Node22.23.5 binary was truly uninstalled, and the installed check/server were launched directly within vfox's Node24.23.0 context. The test required the original marker `HOMEBREW_MCP_PREVIEW_OK checks=18 node=24.23.0 providerKeys=0 paidCalls=0`, reproduced the old release's failure, and passed the fixed source plus client/runtime uninstall/remove. Runtime installer/launcher bytes did not change between these two source tests.
+
+The same original18 assertions are repeated across contexts, not new sets of distinct tests. The six local synthetic launcher cases are separate from real vfox installation and managed-runtime migration. Only the stated Ubuntu amd64 contexts are verified; other Node versions/OS/architectures, GUI hosts, cancellation, live providers and account-level spending enforcement are not claimed tested. Plugin0.1.2 still installs the unchanged payload0.1.1/protocol serverInfo0.1.0/dated197 catalog.
+
+## Historical plugin0.1.0 verification
 
 - [Source installation47060652107](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47060652107), exact runtime source44c9ffd9700c2d1b0361486bfea7e90fcc54a29b: Ubuntu24.04amd64/vfox1.1.0/Node22.23.5, npm10.9.9 and12.2.2. Both passed native hook tests, public plugin add/install/project selection/exec,13 original source hashes, eight dependency versions/license texts, both lock filenames/equality,18 real stdio assertions, uninstall and plugin removal.
 - [Published ZIP installation47061292721](https://github.com/shisan12323/vfox-socialmediascraper-mcp/actions/runs/47061292721), documentation/workflow sourcea446866adc06af543b1a1c06b706a25ac0e3b548: the historical plugin0.1.0 public release URL passed the same native installation/installed-artifact/MCP/uninstall checks under npm12.2.2. Runtime hooks/glue are byte-identical to the source-tested version.
