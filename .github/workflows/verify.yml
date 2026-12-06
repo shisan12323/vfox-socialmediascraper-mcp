@@ -40,6 +40,7 @@ jobs:
           vfox --version
           node --version
           test "$(npm --version)" = '${{ matrix.npm }}'
+          node tests/launchers.cjs
           vfox plugin test .
           echo VFOX_NATIVE_HOOK_TESTS_OK
       - name: Add the exact public plugin source and actually install
@@ -86,3 +87,86 @@ jobs:
           node-version: 22.23.5
       - name: Real SIGTERM-resistant npm child timeout without network
         run: node tests/hard-timeout.cjs
+  managed-node-upgrade:
+    if: github.actor == 'shisan12323'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        case: [baseline, candidate]
+    env:
+      SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS: 'false'
+      SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD: '0'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: 22.23.5
+      - name: Fixed vfox runtime and real official Node plugin
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/vfox-bin"
+          curl --fail --silent --show-error --location --max-time 60 https://github.com/version-fox/vfox/releases/download/v1.1.0/vfox_1.1.0_linux_x86_64.tar.gz -o "$RUNNER_TEMP/vfox.tar.gz"
+          echo "3b33c3c468b27bc17aecf0d6d3af24fe49fe204972984904a136a47b402a0ee4  $RUNNER_TEMP/vfox.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/vfox.tar.gz" -C "$RUNNER_TEMP/vfox-bin"
+          host=$(find "$RUNNER_TEMP/vfox-bin" -type f -name vfox -print -quit)
+          echo "$(dirname "$host")" >> "$GITHUB_PATH"
+      - name: Actual vfox-managed Node install and plugin add/install
+        run: |
+          set -euo pipefail
+          vfox add nodejs
+          vfox install nodejs@22.23.5
+          vfox install nodejs@24.23.0
+          vfox exec nodejs@22.23.5 -- node -p 'process.execPath' > "$RUNNER_TEMP/old-node.txt"
+          old_node=$(cat "$RUNNER_TEMP/old-node.txt")
+          test -x "$old_node"
+          if [ '${{ matrix.case }}' = baseline ]; then
+            vfox add socialmediascraper-mcp
+            echo VFOX_OFFICIAL_SHORTNAME_ADD_SUCCEEDED
+          else
+            vfox add --source "https://github.com/shisan12323/vfox-socialmediascraper-mcp/archive/${GITHUB_SHA}.zip"
+          fi
+          vfox exec nodejs@22.23.5 -- vfox install socialmediascraper-mcp@0.1.1
+          eval "$(vfox activate bash)"
+          vfox use --project socialmediascraper-mcp@0.1.1
+          vfox exec socialmediascraper-mcp@0.1.1 -- sh -c 'command -v socialmediascraper-mcp > "$RUNNER_TEMP/upgrade-command.txt"'
+          command_path=$(cat "$RUNNER_TEMP/upgrade-command.txt")
+          root=$(dirname "$(dirname "$command_path")")
+          grep -F -- "$old_node" "$root/bin/socialmediascraper-mcp"
+          grep -F -- "$old_node" "$root/bin/socialmediascraper-mcp-check"
+          echo "VFOX_UPGRADE_ROOT=$root" >> "$GITHUB_ENV"
+          vfox exec nodejs@22.23.5 -- vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check
+          echo VFOX_MANAGED_NODE22_BEFORE_REMOVAL_MCP18_OK
+      - name: Real Node upgrade/removal and before-after regression
+        run: |
+          set -euo pipefail
+          old_node=$(cat "$RUNNER_TEMP/old-node.txt")
+          vfox uninstall nodejs@22.23.5
+          test ! -e "$old_node"
+          vfox exec nodejs@24.23.0 -- node --version
+          if [ '${{ matrix.case }}' = baseline ]; then
+            set +e
+            vfox exec nodejs@24.23.0 -- vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check > "$RUNNER_TEMP/baseline-after.stdout" 2> "$RUNNER_TEMP/baseline-after.stderr"
+            code=$?
+            set -e
+            cat "$RUNNER_TEMP/baseline-after.stderr"
+            test "$code" -ne 0
+            grep -F -- "$old_node" "$RUNNER_TEMP/baseline-after.stderr"
+            echo "VFOX_ORIGINAL_REMOVED_NODE_FAILURE_REPRODUCED exit=$code"
+          else
+            vfox exec nodejs@24.23.0 -- vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check
+            echo VFOX_CANDIDATE_ACTUAL_NODE22_REMOVED_NODE24_MCP18_OK
+          fi
+      - name: Actual client and managed-runtime uninstall/remove
+        run: |
+          set -euo pipefail
+          vfox uninstall socialmediascraper-mcp@0.1.1
+          test ! -e "$VFOX_UPGRADE_ROOT"
+          vfox remove --yes socialmediascraper-mcp
+          vfox uninstall nodejs@24.23.0
+          vfox remove --yes nodejs
+          echo VFOX_NODE_UPGRADE_CLIENT_RUNTIME_CLEANUP_OK
